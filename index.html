@@ -1,154 +1,175 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Nós Dois</title>
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #fff0f5;
-      text-align: center;
-      padding: 30px;
-    }
-
-    h1 {
-      color: #c2185b;
-    }
-
-    h2 {
-      color: #a3154a;
-    }
-
-    nav button, button {
-      margin: 10px;
-      padding: 12px 24px;
-      border: none;
-      border-radius: 20px;
-      background: #c2185b;
-      color: white;
-      cursor: pointer;
-      font-size: 16px;
-    }
-
-    nav button:hover, button:hover {
-      background: #a3154a;
-    }
-
-    section {
-      display: none;
-      margin-top: 40px;
-      font-size: 18px;
-    }
-
-    #final {
-      font-size: 20px;
-      font-weight: bold;
-      margin-top: 30px;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Só Nosso 💙</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 30px;
+}
+.hidden { display: none; }
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #ff6b81;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #ff4757; }
+input {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  margin: 10px;
+}
+.card {
+  background: rgba(255,255,255,0.15);
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+</style>
 </head>
 
 <body>
 
-  <h1>Nós Dois</h1>
+<div class="container" id="login">
+  <h1>🔒 Área Secreta</h1>
+  <p>Se você sabe a senha, você é a pessoa certa.</p>
+  <input type="password" id="password" placeholder="Senha">
+  <br>
+  <button onclick="checkPassword()">Entrar</button>
+  <p id="error"></p>
+</div>
 
-  <p>
-    Nem sempre foi fácil.  
-    Mas sempre foi verdadeiro.
-  </p>
+<div class="container hidden" id="content">
+  <h1>Oi, meu amor 💙</h1>
+  <p>Esse site é simples, mas é sincero. Igual a gente.</p>
 
-  <nav>
-    <button onclick="mostrar('contagem')">Contagem</button>
-    <button onclick="mostrar('quiz')">Caminho</button>
-  </nav>
+  <button onclick="showSection('counter')">⏱ Nossa contagem</button>
+  <button onclick="showSection('quiz')">🧠 Quiz nosso</button>
+  <button onclick="showSection('declaration')">💬 Declaração</button>
 
-  <!-- CONTAGEM -->
-  <section id="contagem">
-    <h2>Nosso tempo juntos</h2>
+  <!-- CONTADOR -->
+  <div id="counter" class="card hidden">
+    <h2>Estamos juntos há:</h2>
+    <p id="timeTogether"></p>
+    <p>Sim, a gente já se separou… mas voltou mais teimoso ainda 😌</p>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hidden">
+    <h2>Quiz do nosso caos 💙</h2>
+    <p id="question"></p>
+    <div id="answers"></div>
+  </div>
+
+  <!-- DECLARAÇÃO -->
+  <div id="declaration" class="card hidden">
+    <h2>Pra você</h2>
     <p>
-      Desde <strong>27/11/2021</strong>, entre risadas, insistência,
-      idas e voltas… seguimos escolhendo ficar.
+      Eu admiro sua força de vontade, sua lealdade e a forma como você insiste,
+      mesmo quando tudo parece difícil.  
+      <br><br>
+      Eu quero caminhar com você, rir com você, construir com você.
+      Não prometo perfeição — prometo presença.
+      <br><br>
+      Se for pra crescer, que seja juntos.
     </p>
-    <p id="tempo"></p>
-  </section>
+  </div>
+</div>
 
-  <!-- CAMINHO / QUIZ FOFO -->
-  <section id="quiz">
-    <h2>Um caminho só nosso</h2>
+<script>
+// ===== SENHA =====
+const correctPassword = "amor123"; // MUDE AQUI
 
-    <p id="texto"></p>
+function checkPassword() {
+  const input = document.getElementById("password").value;
+  if (input === correctPassword) {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("content").classList.remove("hidden");
+    startCounter();
+  } else {
+    document.getElementById("error").innerText = "Senha errada 👀";
+  }
+}
 
-    <button onclick="proximo()">Continuar</button>
+// ===== CONTADOR =====
+const startDate = new Date("2021-11-27T00:00:00");
 
-    <p id="final" style="display:none;">
-      Entre todas as escolhas da vida,<br><br>
-      eu ainda escolheria você.<br><br>
-      Pela sua força.<br>
-      Pela sua lealdade.<br>
-      Pelas risadas.<br><br>
-      E se for pra sonhar o futuro,<br>
-      que seja caminhando ao seu lado.
-    </p>
-  </section>
+function startCounter() {
+  setInterval(() => {
+    const now = new Date();
+    const diff = now - startDate;
 
-  <script>
-    // CONTAGEM DE TEMPO
-    const inicio = new Date("2021-11-27T00:00:00");
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
 
-    function atualizarTempo() {
-      const agora = new Date();
-      let diff = agora - inicio;
+    document.getElementById("timeTogether").innerText =
+      `${days} dias, ${hours} horas e ${minutes} minutos`;
+  }, 1000);
+}
 
-      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
-      diff %= (1000 * 60 * 60 * 24);
+// ===== QUIZ =====
+const quizData = [
+  { q: "Onde tudo começou?", a: ["Mensagem aleatória", "Destino", "Teimosia"], c: 2 },
+  { q: "Quem insiste mais?", a: ["Ela", "Eu", "Os dois"], c: 2 },
+  { q: "O que mais define a gente?", a: ["Drama", "Lealdade", "Caos"], c: 1 },
+  { q: "Quem pede desculpa primeiro?", a: ["Eu", "Ela", "Nunca"], c: 0 },
+  { q: "O que não falta?", a: ["Risada", "História", "Sentimento"], c: 2 },
+  { q: "O futuro é:", a: ["Incerto", "Nosso", "Planejado"], c: 1 },
+  { q: "A gente já desistiu?", a: ["Sim", "Nunca", "Quase"], c: 2 },
+  { q: "O que mantém a gente?", a: ["Insistência", "Amor", "Os dois"], c: 2 },
+  { q: "Crescer juntos é:", a: ["Escolha", "Destino", "Loucura"], c: 0 },
+  { q: "Vale a pena?", a: ["Sempre", "Óbvio", "Com você"], c: 2 }
+];
 
-      const horas = Math.floor(diff / (1000 * 60 * 60));
-      diff %= (1000 * 60 * 60);
+let quizIndex = 0;
 
-      const minutos = Math.floor(diff / (1000 * 60));
+function loadQuiz() {
+  const q = quizData[quizIndex];
+  document.getElementById("question").innerText = q.q;
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
 
-      document.getElementById("tempo").innerHTML =
-        dias + " dias, " + horas + " horas e " + minutos + " minutos juntos.";
-    }
-
-    function mostrar(id) {
-      document.querySelectorAll("section").forEach(s => s.style.display = "none");
-      document.getElementById(id).style.display = "block";
-    }
-
-    // CAMINHO FOFO (10 PASSOS)
-    const passos = [
-      "Tudo começou sem promessas.",
-      "Mesmo assim, a gente ficou.",
-      "Rimos mais do que imaginávamos.",
-      "Erramos mais do que queríamos.",
-      "Teve distância, teve confusão…",
-      "Mas nunca faltou vontade.",
-      "Sua força sempre me impressionou.",
-      "Sua lealdade sempre me segurou.",
-      "Mesmo quando tudo bagunçou…",
-      "A gente escolheu continuar."
-    ];
-
-    let indice = 0;
-
-    function proximo() {
-      indice++;
-      if (indice < passos.length) {
-        document.getElementById("texto").innerText = passos[indice];
+  q.a.forEach((text, index) => {
+    const btn = document.createElement("button");
+    btn.innerText = text;
+    btn.onclick = () => {
+      quizIndex++;
+      if (quizIndex < quizData.length) {
+        loadQuiz();
       } else {
-        document.querySelector("#quiz button").style.display = "none";
-        document.getElementById("texto").style.display = "none";
-        document.getElementById("final").style.display = "block";
+        document.getElementById("quiz").innerHTML =
+          "<h2>Fim 💙</h2><p>Se chegou até aqui, já sabe: é você.</p>";
       }
-    }
+    };
+    answersDiv.appendChild(btn);
+  });
+}
 
-    document.getElementById("texto").innerText = passos[0];
-
-    atualizarTempo();
-    setInterval(atualizarTempo, 60000);
-  </script>
+// ===== NAVEGAÇÃO =====
+function showSection(id) {
+  document.querySelectorAll(".card").forEach(c => c.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  if (id === "quiz") loadQuiz();
+}
+</script>
 
 </body>
 </html>
