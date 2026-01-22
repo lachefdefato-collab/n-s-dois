@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Nós Dois</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #c2185b;
+    }
+
+    h2 {
+      color: #a3154a;
+    }
+
+    nav button, button {
+      margin: 10px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 20px;
+      background: #c2185b;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    nav button:hover, button:hover {
+      background: #a3154a;
+    }
+
+    section {
+      display: none;
+      margin-top: 40px;
+      font-size: 18px;
+    }
+
+    #final {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Nós Dois</h1>
+
+  <p>
+    Nem sempre foi fácil.  
+    Mas sempre foi verdadeiro.
+  </p>
+
+  <nav>
+    <button onclick="mostrar('contagem')">Contagem</button>
+    <button onclick="mostrar('quiz')">Caminho</button>
+  </nav>
+
+  <!-- CONTAGEM -->
+  <section id="contagem">
+    <h2>Nosso tempo juntos</h2>
+    <p>
+      Desde <strong>27/11/2021</strong>, entre risadas, insistência,
+      idas e voltas… seguimos escolhendo ficar.
+    </p>
+    <p id="tempo"></p>
+  </section>
+
+  <!-- CAMINHO / QUIZ FOFO -->
+  <section id="quiz">
+    <h2>Um caminho só nosso</h2>
+
+    <p id="texto"></p>
+
+    <button onclick="proximo()">Continuar</button>
+
+    <p id="final" style="display:none;">
+      Entre todas as escolhas da vida,<br><br>
+      eu ainda escolheria você.<br><br>
+      Pela sua força.<br>
+      Pela sua lealdade.<br>
+      Pelas risadas.<br><br>
+      E se for pra sonhar o futuro,<br>
+      que seja caminhando ao seu lado.
+    </p>
+  </section>
+
+  <script>
+    // CONTAGEM DE TEMPO
+    const inicio = new Date("2021-11-27T00:00:00");
+
+    function atualizarTempo() {
+      const agora = new Date();
+      let diff = agora - inicio;
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff %= (1000 * 60 * 60 * 24);
+
+      const horas = Math.floor(diff / (1000 * 60 * 60));
+      diff %= (1000 * 60 * 60);
+
+      const minutos = Math.floor(diff / (1000 * 60));
+
+      document.getElementById("tempo").innerHTML =
+        dias + " dias, " + horas + " horas e " + minutos + " minutos juntos.";
+    }
+
+    function mostrar(id) {
+      document.querySelectorAll("section").forEach(s => s.style.display = "none");
+      document.getElementById(id).style.display = "block";
+    }
+
+    // CAMINHO FOFO (10 PASSOS)
+    const passos = [
+      "Tudo começou sem promessas.",
+      "Mesmo assim, a gente ficou.",
+      "Rimos mais do que imaginávamos.",
+      "Erramos mais do que queríamos.",
+      "Teve distância, teve confusão…",
+      "Mas nunca faltou vontade.",
+      "Sua força sempre me impressionou.",
+      "Sua lealdade sempre me segurou.",
+      "Mesmo quando tudo bagunçou…",
+      "A gente escolheu continuar."
+    ];
+
+    let indice = 0;
+
+    function proximo() {
+      indice++;
+      if (indice < passos.length) {
+        document.getElementById("texto").innerText = passos[indice];
+      } else {
+        document.querySelector("#quiz button").style.display = "none";
+        document.getElementById("texto").style.display = "none";
+        document.getElementById("final").style.display = "block";
+      }
+    }
+
+    document.getElementById("texto").innerText = passos[0];
+
+    atualizarTempo();
+    setInterval(atualizarTempo, 60000);
+  </script>
+
+</body>
+</html>
